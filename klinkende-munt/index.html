@@ -34,6 +34,7 @@ form{display:grid;gap:12px;width:min(340px,100%)}
 form input{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:13px;text-align:center;font-size:21px;font-weight:800;width:100%}
 form label{font-weight:700;display:grid;gap:4px}
 .fout{color:#a50f29;font-weight:800;min-height:1.4em}
+.doc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;border-top:2px solid #2c145733;padding-top:12px}.doc p{width:100%}
 /* antwoordbiljetten */
 .opties{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .biljet{position:relative;display:flex;align-items:center;gap:16px;color:#fff;border-radius:16px;padding:14px 20px 14px 14px;text-align:left;font-weight:800;overflow:hidden;min-height:84px}
@@ -96,6 +97,7 @@ const API=location.hostname==='127.0.0.1'?'/rpc/':'https://sislandwzwhxldcjqnxq.
 const KEY='sb_publishable_uk9mXdxsKyFSwnTXOoBoIw_mQsz3TlR';
 const app=document.getElementById('app'),net=document.getElementById('net');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const QUIZ={levensloop:'Levensloop en Rekonomie H1 t/m 3',wereldeconomie:'Wereldeconomie H2 t/m 4'};
 const nl=n=>Number(n).toLocaleString('nl-NL');
 const bew={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 async function rpc(f,a={}){
@@ -125,13 +127,13 @@ function start(melding=''){
   app.innerHTML=`<main class="mid">${varken}<h1 class="logo">Klinkende Munt</h1>
   <form id="f"><label>Spelcode<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(c.replace(/\D/g,''))}"></label>
   <label>Je naam<input id="naam" maxlength="16" autocomplete="off"></label><button class="knop">Meedoen</button><p class="fout" role="alert">${esc(melding)}</p></form>
-  <div><button class="tekst" id="nieuw">Docent: nieuw spel op het bord</button>${h?`<button class="tekst" id="her">Spel ${esc(h.code)} hervatten</button>`:''}</div></main>`;
+  <div class="doc"><p>Docent: start een nieuw spel op het bord</p>${Object.entries(QUIZ).map(([q,t])=>`<button class="tekst" data-quiz="${q}">${t}</button>`).join('')}${h?`<button class="tekst" id="her">Spel ${esc(h.code)} hervatten</button>`:''}</div></main>`;
   const fout=app.querySelector('.fout');
   app.querySelector('#f').onsubmit=async e=>{e.preventDefault();fout.textContent='';const k=app.querySelector('.knop');k.disabled=true;
     try{const r=await rpc('km_join',{p_code:app.querySelector('#code').value.trim(),p_naam:app.querySelector('#naam').value});
       if(r.fout)fout.textContent=r.fout;else{bew.set('km_speler',{id:r.id});return leerling(r.id)}}catch(x){fout.textContent='Geen verbinding. Probeer het opnieuw.'}
     k.disabled=false};
-  app.querySelector('#nieuw').onclick=async e=>{e.target.disabled=true;try{const r=await rpc('km_maak');bew.set('km_bord',r);bord(r)}catch(x){fout.textContent='Geen verbinding. Probeer het opnieuw.';e.target.disabled=false}};
+  app.querySelectorAll('[data-quiz]').forEach(k=>k.onclick=async e=>{e.target.disabled=true;try{const r=await rpc('km_maak',{p_quiz:k.dataset.quiz});bew.set('km_bord',r);bord(r)}catch(x){fout.textContent='Geen verbinding. Probeer het opnieuw.';e.target.disabled=false}});
   if(h)app.querySelector('#her').onclick=()=>bord(h);
   app.querySelector(c?'#naam':'#code').focus();
 }
@@ -188,7 +190,7 @@ function bord(h){
   }
   function teken2(s,open){
     if(s.fase==='lobby'){
-      app.innerHTML=`<main class="bord"><div class="kop"><h1 style="font-size:clamp(28px,3.4vw,56px)">Klinkende Munt</h1><div class="r"><span id="aantal"></span>${knop('Start de quiz')}</div></div>
+      app.innerHTML=`<main class="bord"><div class="kop"><h1 style="font-size:clamp(28px,3.4vw,56px)">Klinkende Munt</h1><span class="pil">${QUIZ[h.quiz]||QUIZ.levensloop}</span><div class="r"><span id="aantal"></span>${knop('Start de quiz')}</div></div>
       <div class="lobby"><section class="vlak inlog"><p class="url">${esc(basis.replace(/^https?:\/\//,''))}</p><div id="qr"></div><p style="font-weight:700">Spelcode</p><p class="d code">${esc(s.code)}</p></section>
       <section class="namen"><div class="lijst" id="lijst"></div>${varken}</section></div></main>`;
       const zetQr=()=>{const el=document.getElementById('qr');if(window.qrcode&&el){const q=qrcode(0,'M');q.addData(basis+'?c='+s.code);q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}};
@@ -204,8 +206,8 @@ function bord(h){
       st.innerHTML=top.map((p,i)=>`<div class="rij" style="top:${oud.indexOf(p)*100/n}%;height:${100/n}%"><span class="d">${s.spelers.findIndex(x=>x.score===p.score)+1}</span><span class="nm">${esc(p.naam)}</span><span class="bk"><i style="width:${(p.score-p.punten)*100/max}%"></i></span><span class="sc">${nl(p.score)}</span><span class="pl">${p.punten?'+'+nl(p.punten):''}</span></div>`).join('')||'<p>Er doet niemand meer mee.</p>';
       setTimeout(()=>{[...st.querySelectorAll('.rij')].forEach((r,i)=>{r.style.top=i*100/n+'%';r.querySelector('i').style.width=top[i].score*100/max+'%'})},700)}
     else{const t=s.spelers,tr=(i,hg)=>t[i]?`<div class="trap"><p class="nm">${esc(t[i].naam)}</p><p>${nl(t[i].score)} punten</p><div class="stapel d" style="height:${hg}vh"><span>${t.findIndex(x=>x.score===t[i].score)+1}</span></div></div>`:'<div></div>';
-      app.innerHTML=`<main class="bord" style="padding-bottom:0"><div class="kop"><h1 style="font-size:clamp(30px,4vw,66px)">De rijkste spelers</h1><div class="r"><button class="knop" id="nw">Nieuw spel</button></div></div><div class="podium">${tr(1,34)}${tr(0,48)}${tr(2,22)}</div></main>`;
-      document.getElementById('nw').onclick=async()=>{try{const r=await rpc('km_maak');bew.set('km_bord',r);bord(r)}catch(e){}}}
+      app.innerHTML=`<main class="bord" style="padding-bottom:0"><div class="kop"><h1 style="font-size:clamp(30px,4vw,66px)">De rijkste spelers</h1><div class="r"><button class="tekst" id="st0">Andere quiz kiezen</button><button class="knop" id="nw">Opnieuw spelen</button></div></div><div class="podium">${tr(1,34)}${tr(0,48)}${tr(2,22)}</div></main>`;
+      document.getElementById('st0').onclick=()=>{bew.set('km_bord',null);start()};document.getElementById('nw').onclick=async()=>{try{const r=await rpc('km_maak',{p_quiz:h.quiz||'levensloop'});bew.set('km_bord',r);bord(r)}catch(e){}}}
     const v=document.getElementById('v');if(v)v.onclick=verder;bij(s);
   }
   onkeydown=e=>{if(m===modus&&(e.key===' '||e.key==='Enter'||e.key==='PageDown')&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();verder()}};
