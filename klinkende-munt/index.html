@@ -88,9 +88,45 @@ form label{font-weight:700;display:grid;gap:4px}
 .groot{font-size:clamp(34px,9vw,60px)}
 .res{color:#fff}.res.g{background:var(--c2)}.res.f{background:var(--c1)}
 .res .vlak{color:var(--ink);padding:14px 22px;max-width:560px;font-weight:700}
+/* haventhema (Wereldeconomie): import en export. Lucht, zee, stalen containers en vrachtschepen. */
+#zee{display:none}
+.haven{--geel:#bfe6f2;--geel2:#ffe3b8;--ink:#0b2b45;--wit:#fbfeff;--c3:#a8430a;--ribbel:repeating-linear-gradient(90deg,#0000 0 9px,#00000026 9px 12px,#ffffff1f 12px 14px);--zee:#3fa3cc;background:linear-gradient(#e4f5fa,#bfe6f2 70%) fixed}
+.haven::before{background:none}
+.haven #zee{display:block;position:fixed;left:0;right:0;bottom:0;height:13vh;z-index:-1;background:var(--zee)}
+#zee::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 20px 22px,#0000 21px,var(--zee) 22px) -20px 0/40px 12px}
+#zee svg{position:absolute;bottom:72%;width:clamp(150px,17vw,280px);height:auto}
+#zee .ex{animation:vaar 46s linear infinite}#zee .im{animation:vaar 58s linear -20s infinite reverse;bottom:58%}
+@keyframes vaar{from{left:-24%}to{left:104%}}
+#zee .ex{left:8%}#zee .im{left:64%}
+.haven .knop{box-shadow:0 5px 0 #03111d}
+.haven .biljet{border-radius:5px;background:var(--ribbel),var(--k);border:4px solid #0003}
+.haven .biljet::after{inset:0;border:0;border-radius:0;background:linear-gradient(#ffffff2e,#0000 14%,#0000 86%,#0003)}
+.haven .biljet .ros svg{display:none}.haven .biljet .ros b{width:52px;height:52px;border-radius:4px}
+.haven .biljet>span{z-index:1;text-shadow:0 1px 3px #0007}.haven .biljet .ros b{text-shadow:none}
+.haven .biljet.dof{opacity:.45}
+.haven .vlak{border-radius:8px}
+.haven .tijd{position:relative;overflow:visible;height:20px;background:#fffc}
+.haven .tijd i{transform-origin:right;background:var(--zee);border-radius:99px}
+.tijd #boot{display:none}.haven .tijd #boot{display:block;position:absolute;bottom:2px;width:74px;height:auto;transform:translateX(-50%)}
+.haven .bord:has(#boot),.haven .leer:has(#boot){--x:1}
+.haven .leer .tijd{margin:22px 32px 0}
+.haven .namen{justify-content:flex-end;gap:0}
+.haven .namen .lijst{flex-wrap:wrap-reverse;gap:3px;padding:0 5% 0 17%;justify-content:center;overflow:hidden}
+.haven .naam{border-radius:3px;color:#fff;text-shadow:0 1px 2px #0008;border:3px solid #0004;padding:.42em .7em;background:var(--ribbel),var(--c0)}
+.haven .naam:nth-child(4n+2){background:var(--ribbel),var(--c1)}.haven .naam:nth-child(4n+3){background:var(--ribbel),var(--c2)}.haven .naam:nth-child(4n){background:var(--ribbel),var(--c3)}
+.haven .lijst.veel .naam{font-size:15px;padding:.3em .5em}
+.romp{width:100%;height:auto;display:block;flex:none}
+.haven .varken{width:min(380px,74vw)}
+.hijs{animation:hijs 5s ease-in-out infinite alternate}@keyframes hijs{0%,12%{transform:translateY(-34px)}88%,100%{transform:translateY(0)}}
+.haven .rij .bk{background:#ffffffb0;border-radius:4px;overflow:visible;padding-right:3em;height:1.9em}
+.haven .rij .bk i{position:relative;border-radius:2px 0 0 2px;min-width:1em;border-bottom:.5em solid var(--ink);background:var(--ribbel),repeating-linear-gradient(90deg,var(--c1) 0 3em,var(--c0) 3em 6em,var(--c2) 6em 9em,var(--c3) 9em 12em)}
+.haven .rij .bk i::after{content:"";position:absolute;left:100%;bottom:-.5em;width:2.6em;height:1.9em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 38'%3E%3Cpath d='M0 27H52L40 38H0z' fill='%230b2b45'/%3E%3Cpath d='M4 4h18v23H4z' fill='%23fff' stroke='%230b2b45' stroke-width='2'/%3E%3Cpath d='M9 9h13v6H9z' fill='%230b2b45'/%3E%3C/svg%3E") 0 100%/100% 100% no-repeat}
+.haven .stapel{border-radius:3px 3px 0 0;background:var(--ribbel),repeating-linear-gradient(var(--c1) 0 52px,#0b2b45 52px 55px,var(--c0) 55px 107px,#0b2b45 107px 110px,var(--c2) 110px 162px,#0b2b45 162px 165px,var(--c3) 165px 217px,#0b2b45 217px 220px)}
+.haven:has(.lobby) #zee svg,.haven:has(.stand) #zee,.haven:has(.opties) #zee,.haven:has(form) #zee{display:none}
+.mid:has(form){gap:10px;padding:12px 18px}.mid:has(form) .varken{max-height:21vh}.mid:has(form) .logo{font-size:clamp(34px,min(9vw,8.5vh),72px)}
 @media(max-width:560px){.leer .opties.mc,.leer .opties{grid-template-columns:1fr}.leer .biljet{min-height:76px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="app"></div><div id="net" role="status">Verbinding zoeken…</div>
+</style></head><body><div id="app"></div><div id="zee" aria-hidden="true"></div><div id="net" role="status">Verbinding zoeken…</div>
 <script>
 {
 const API=location.hostname==='127.0.0.1'?'/rpc/':'https://sislandwzwhxldcjqnxq.supabase.co/rest/v1/rpc/';
@@ -111,20 +147,37 @@ const teken=(soort,i)=>soort==='jo'?'✓✗'[i]:'ABCD'[i];
 const varken=`<svg class="varken" viewBox="0 0 260 200" aria-hidden="true"><g class="val"><circle cx="132" cy="20" r="18" fill="#f5a800" stroke="#8a5600" stroke-width="4"/><text x="132" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="#8a5600">€</text></g>
 <path d="M70 150v34h26v-26M166 158v26h26v-36" fill="#e5688f" stroke="#2c1457" stroke-width="5" stroke-linejoin="round"/><ellipse cx="130" cy="112" rx="90" ry="62" fill="#ff8fb3" stroke="#2c1457" stroke-width="5"/><path d="M58 98q16-40 66-42" fill="none" stroke="#ffc4d8" stroke-width="8" stroke-linecap="round"/><path d="M40 100q-24-4-20-22t18-4" fill="none" stroke="#2c1457" stroke-width="5" stroke-linecap="round"/><path d="M166 66l8-30 26 26z" fill="#e5688f" stroke="#2c1457" stroke-width="5" stroke-linejoin="round"/><rect x="106" y="58" width="52" height="9" rx="4.5" fill="#2c1457"/><circle cx="184" cy="96" r="7" fill="#2c1457"/><rect x="204" y="98" width="36" height="42" rx="15" fill="#e5688f" stroke="#2c1457" stroke-width="5"/><circle cx="216" cy="119" r="4" fill="#2c1457"/><circle cx="229" cy="119" r="4" fill="#2c1457"/><path d="M172 136q12 12 26 8" fill="none" stroke="#2c1457" stroke-width="5" stroke-linecap="round"/></svg>`;
 
+const KL=['#cf2440','#1559c7','#0a7a4f','#a8430a'];
+const kist=(x,y,i,w=34,h=20)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${KL[i%4]}" stroke="#0b2b45" stroke-width="2"/><path d="${[1,2,3,4].map(n=>`M${x+w*n/5} ${y+3}v${h-6}`).join('')}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`;
+/* vrachtschip dat naar rechts vaart (of gespiegeld naar links) met een leesbare naam op de romp */
+const schip=(naam,links,kl='')=>{const X=x=>links?280-x:x,R=(x,w)=>links?280-x-w:x;
+  return `<svg class="${kl}" viewBox="0 0 280 110" aria-hidden="true">${[0,1,2,3].map(i=>kist(R(76+i*38,36),46,i,36,22)).join('')}${[0,1,2].map(i=>kist(R(95+i*38,36),23,i+2,36,22)).join('')}
+  <rect x="${R(26,42)}" y="14" width="42" height="56" fill="#fff" stroke="#0b2b45" stroke-width="3"/><rect x="${R(34,34)}" y="22" width="34" height="10" fill="#0b2b45"/><rect x="${R(32,12)}" y="2" width="12" height="12" fill="#f26a1b" stroke="#0b2b45" stroke-width="3"/>
+  <path d="M${X(8)} 68H${X(274)}L${X(246)} 108H${X(24)}z" fill="#0b2b45"/><path d="M${X(14)} 84H${X(263)}L${X(258)} 91H${X(17)}z" fill="#f26a1b"/><text x="${X(140)}" y="82" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#fff">${naam?(links?'← '+naam:naam+' →'):''}</text></svg>`};
+const haven=`<svg class="varken" viewBox="0 0 380 220" aria-hidden="true"><path d="M248 196V36M300 196V36M248 96H300M248 150L300 96M300 150L248 96" stroke="#f26a1b" stroke-width="8" fill="none"/><path d="M96 36H352" stroke="#0b2b45" stroke-width="12"/><path d="M274 8L110 32M274 8L346 32M274 8V36" stroke="#0b2b45" stroke-width="4"/><rect x="140" y="30" width="34" height="16" rx="3" fill="#f26a1b" stroke="#0b2b45" stroke-width="3"/>
+<clipPath id="kraan"><path d="M90 36h200v184H90z"/></clipPath><g clip-path="url(#kraan)"><g class="hijs"><path d="M157 0V88M157 88l-20 14M157 88l20 14" stroke="#0b2b45" stroke-width="3" fill="none"/>${kist(130,102,0,54,26)}</g></g><path d="M142 30h30v16h-30z" fill="#f26a1b"/>
+${[0,1,2].map(i=>kist(80+i*46,130,i+1,44,26)).join('')}<rect x="28" y="92" width="44" height="66" fill="#fff" stroke="#0b2b45" stroke-width="3"/><rect x="38" y="102" width="34" height="12" fill="#0b2b45"/><rect x="34" y="76" width="14" height="16" fill="#f26a1b" stroke="#0b2b45" stroke-width="3"/>
+<path d="M8 156H240L216 204H26z" fill="#0b2b45"/><path d="M14 178H229L225 186H17z" fill="#f26a1b"/><rect x="238" y="194" width="142" height="26" fill="#6d7f8c"/>${kist(318,168,2,50,26)}${kist(318,141,3,50,26)}<path d="M0 204q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 28 0V220H0z" fill="#3fa3cc"/></svg>`;
+const romp=`<svg class="romp" viewBox="0 0 640 112" aria-hidden="true"><rect x="22" y="2" width="76" height="46" fill="#fff" stroke="#0b2b45" stroke-width="4"/><rect x="38" y="12" width="60" height="14" fill="#0b2b45"/><path d="M4 46H636L588 112H36z" fill="#0b2b45"/><path d="M16 80H611L603 90H22z" fill="#f26a1b"/><text x="330" y="73" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" letter-spacing="3" fill="#fff">← IMPORT     EXPORT →</text></svg>`;
+document.getElementById('zee').innerHTML=schip('EXPORT',false,'ex')+schip('IMPORT',true,'im');
+const boot=schip('',false).replace('<svg','<svg id="boot"');
+const isHaven=()=>document.body.classList.contains('haven'),kunst=()=>isHaven()?haven:varken;
+const thema=q=>document.body.classList.toggle('haven',q==='wereldeconomie');
+
 /* klok: telt lokaal af op basis van de tijd van de server */
 let klok=null;
 (function tik(){const b=document.getElementById('balk'),s=document.getElementById('sec'),a=document.getElementById('af');
   if(klok){const n=performance.now();
     if(a)a.textContent=Math.max(1,Math.ceil((klok.start-n)/1000));
-    if(b){const o=Math.max(0,Math.min(klok.duur,klok.eind-n));b.style.transform=`scaleX(${o/klok.duur})`;if(s)s.textContent=Math.ceil(o/1000)}}
+    if(b){const o=Math.max(0,Math.min(klok.duur,klok.eind-n));b.style.transform=`scaleX(${o/klok.duur})`;if(s)s.textContent=Math.ceil(o/1000);const v=document.getElementById('boot');if(v)v.style.left=(1-o/klok.duur)*100+'%'}}
   setTimeout(tik,100)})();
 const zetKlok=s=>{const n=performance.now();klok=s.fase==='vraag'?{start:n+s.start,eind:n+s.over,duur:s.duur}:null};
 
 /* start */
 let modus=0; // elk scherm krijgt een nummer, zodat oude lussen stoppen
 function start(melding=''){
-  const m=++modus,h=bew.get('km_bord'),c=new URLSearchParams(location.search).get('c')||'';klok=null;
-  app.innerHTML=`<main class="mid">${varken}<h1 class="logo">Klinkende Munt</h1>
+  const m=++modus,h=bew.get('km_bord'),c=new URLSearchParams(location.search).get('c')||'';klok=null;thema(new URLSearchParams(location.search).get('q'));
+  app.innerHTML=`<main class="mid">${kunst()}<h1 class="logo">Klinkende Munt</h1>
   <form id="f"><label>Spelcode<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(c.replace(/\D/g,''))}"></label>
   <label>Je naam<input id="naam" maxlength="16" autocomplete="off"></label><button class="knop">Meedoen</button><p class="fout" role="alert">${esc(melding)}</p></form>
   <div class="doc"><p>Docent: start een nieuw spel op het bord</p>${Object.entries(QUIZ).map(([q,t])=>`<button class="tekst" data-quiz="${q}">${t}</button>`).join('')}${h?`<button class="tekst" id="her">Spel ${esc(h.code)} hervatten</button>`:''}</div></main>`;
@@ -143,23 +196,23 @@ function leerling(id){
   const m=++modus;let sleutel='',bezig=false,laatste=0;
   const ontvang=(s,nr)=>{if(m!==modus||nr<laatste)return;laatste=nr;
     if(s.weg){bew.set('km_speler',null);return start('Je zit niet meer in dit spel. Meld je opnieuw aan.')}
-    zetKlok(s);const open=s.fase==='vraag'&&s.start<=0;
+    zetKlok(s);thema(s.quiz);const open=s.fase==='vraag'&&s.start<=0;
     const k=[s.fase,s.q,open,s.keuze,s.over<=-800,s.fase==='vraag'?'':s.plek].join();if(k!==sleutel){sleutel=k;teken1(s,open)}};
   let teller=0;
   const vraagOp=async(f,a)=>{const nr=++teller;ontvang(await rpc(f,a),nr)};
   function teken1(s,open){
     const mid=(t,o='')=>app.innerHTML=`<main class="mid"><h1 class="groot">${t}</h1>${o}</main>`;
-    if(s.fase==='lobby')app.innerHTML=`<main class="mid">${varken}<h1 class="groot">Welkom, ${esc(s.naam)}!</h1><p>Je naam staat op het bord. Zo beginnen we.</p></main>`;
+    if(s.fase==='lobby')app.innerHTML=`<main class="mid">${kunst()}<h1 class="groot">Welkom, ${esc(s.naam)}!</h1><p>Je naam staat op het bord. Zo beginnen we.</p></main>`;
     else if(s.fase==='vraag'&&!open)mid(`Vraag ${s.q}`,`<p>Lees mee op het bord.</p><div class="d" style="font-size:96px" id="af"></div>`);
     else if(s.fase==='vraag'&&s.keuze!=null)mid('Antwoord binnen',`<div class="biljet k${s.keuze}" style="min-width:240px"><span class="ros">${roset}<b>${teken(s.soort,s.keuze)}</b></span>${esc(s.opties[s.keuze])}</div><p>Wachten op de rest van de klas.</p>`);
     else if(s.fase==='vraag'&&s.over<=-800)mid('De tijd is om','<p>Kijk op het bord.</p>');
-    else if(s.fase==='vraag'){app.innerHTML=`<main class="leer"><div class="tijd"><i id="balk"></i></div><div class="vlak q">${esc(s.vraag)}</div><div class="opties ${s.soort}">${s.opties.map((o,i)=>`<button class="biljet k${i}" data-i="${i}"><span class="ros">${roset}<b>${teken(s.soort,i)}</b></span><span>${esc(o)}</span></button>`).join('')}</div></main>`;
+    else if(s.fase==='vraag'){app.innerHTML=`<main class="leer"><div class="tijd"><i id="balk"></i>${boot}</div><div class="vlak q">${esc(s.vraag)}</div><div class="opties ${s.soort}">${s.opties.map((o,i)=>`<button class="biljet k${i}" data-i="${i}"><span class="ros">${roset}<b>${teken(s.soort,i)}</b></span><span>${esc(o)}</span></button>`).join('')}</div></main>`;
       app.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{if(bezig)return;bezig=true;
         app.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dof')});
         try{await vraagOp('km_antwoord',{p_speler:id,p_q:s.q,p_keuze:+b.dataset.i})}
         catch(e){app.querySelectorAll('[data-i]').forEach(x=>{x.disabled=false;x.classList.remove('dof')})}
         bezig=false})}
-    else if(s.fase==='einde'){app.innerHTML=`<main class="mid">${varken}<h1 class="groot">${s.plek}e plaats</h1><p class="d" style="font-size:30px">${nl(s.score)} punten</p><p>Van ${s.spelers} spelers. Goed gespeeld, ${esc(s.naam)}!</p><button class="tekst" id="uit">Naar het startscherm</button></main>`;
+    else if(s.fase==='einde'){app.innerHTML=`<main class="mid">${kunst()}<h1 class="groot">${s.plek}e plaats</h1><p class="d" style="font-size:30px">${nl(s.score)} punten</p><p>Van ${s.spelers} spelers. Goed gespeeld, ${esc(s.naam)}!</p><button class="tekst" id="uit">Naar het startscherm</button></main>`;
       app.querySelector('#uit').onclick=()=>{bew.set('km_speler',null);start()}}
     else app.innerHTML=`<main class="mid res ${s.goed?'g':'f'}"><h1 class="groot">${s.goed?'Goed!':s.keuze==null?'Te laat':'Helaas'}</h1><p class="d" style="font-size:34px">+${nl(s.punten)}</p>
       <div class="vlak"><p>Antwoord: ${esc(s.opties[s.juist])}</p><p style="font-weight:500">${esc(s.uitleg)}</p></div><p style="font-weight:800">${nl(s.score)} punten, ${s.plek}e plaats</p></main>`;
@@ -170,7 +223,7 @@ function leerling(id){
 
 /* bord */
 function bord(h){
-  const m=++modus;let S=null,sleutel='',bezig=false,auto='',teller=0,laatste=0;
+  thema(h.quiz);const m=++modus;let S=null,sleutel='',bezig=false,auto='',teller=0,laatste=0;
   const haal=async(actie=null,arg=null)=>{const nr=++teller,s=await rpc('km_bord',{p_code:h.code,p_token:h.token,p_actie:actie,p_arg:arg});
     if(m!==modus||nr<laatste)return;laatste=nr;
     if(s.weg){bew.set('km_bord',null);return start('Dat spel bestaat niet meer.')}
@@ -185,18 +238,18 @@ function bord(h){
       const heeft=new Set(s.spelers.map(p=>p.naam));[...l.children].forEach(x=>heeft.has(x.textContent)||x.remove());
       const er=new Set([...l.children].map(x=>x.textContent));
       s.spelers.forEach(p=>{if(er.has(p.naam))return;const b=document.createElement('button');b.className='naam';b.textContent=p.naam;b.title='Klik om deze naam te verwijderen';b.onclick=()=>haal('verwijder',p.naam).catch(()=>{});l.append(b)});
-      document.getElementById('aantal').textContent=s.spelers.length===1?'1 speler':s.spelers.length+' spelers';document.getElementById('v').disabled=!s.spelers.length;document.getElementById('v').style.opacity=s.spelers.length?1:.45}
+      l.classList.toggle('veel',s.spelers.length>20);document.getElementById('aantal').textContent=s.spelers.length===1?'1 speler':s.spelers.length+' spelers';document.getElementById('v').disabled=!s.spelers.length;document.getElementById('v').style.opacity=s.spelers.length?1:.45}
     const b=document.getElementById('binnen');if(b)b.textContent=`${s.binnen} van ${s.spelers.length} antwoorden`;
   }
   function teken2(s,open){
     if(s.fase==='lobby'){
       app.innerHTML=`<main class="bord"><div class="kop"><h1 style="font-size:clamp(28px,3.4vw,56px)">Klinkende Munt</h1><span class="pil">${QUIZ[h.quiz]||QUIZ.levensloop}</span><div class="r"><span id="aantal"></span>${knop('Start de quiz')}</div></div>
       <div class="lobby"><section class="vlak inlog"><p class="url">${esc(basis.replace(/^https?:\/\//,''))}</p><div id="qr"></div><p style="font-weight:700">Spelcode</p><p class="d code">${esc(s.code)}</p></section>
-      <section class="namen"><div class="lijst" id="lijst"></div>${varken}</section></div></main>`;
-      const zetQr=()=>{const el=document.getElementById('qr');if(window.qrcode&&el){const q=qrcode(0,'M');q.addData(basis+'?c='+s.code);q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}};
+      <section class="namen"><div class="lijst" id="lijst"></div>${isHaven()?romp:varken}</section></div></main>`;
+      const zetQr=()=>{const el=document.getElementById('qr');if(window.qrcode&&el){const q=qrcode(0,'M');q.addData(basis+'?c='+s.code+(isHaven()?'&q=wereldeconomie':''));q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}};
       window.qrcode?zetQr():addEventListener('load',zetQr)}
     else if(s.fase==='vraag'&&!open)app.innerHTML=`<main class="bord">${kop(s,'')}<div class="vlak vraag"><h2>${esc(s.vraag)}</h2></div><div style="text-align:center"><p style="font-weight:700;font-size:24px">Je kunt antwoorden over</p><div class="d" style="font-size:clamp(60px,11vh,120px)" id="af"></div></div></main>`;
-    else if(s.fase==='vraag')app.innerHTML=`<main class="bord">${kop(s,`<span id="binnen"></span>${knop('Sluit de vraag')}`)}<div class="vlak vraag"><h2>${esc(s.vraag)}</h2></div><div style="display:flex;gap:16px;align-items:center"><div class="tijd" style="flex:1"><i id="balk"></i></div><span class="d" style="font-size:34px;width:2em;text-align:right" id="sec"></span></div>
+    else if(s.fase==='vraag')app.innerHTML=`<main class="bord">${kop(s,`<span id="binnen"></span>${knop('Sluit de vraag')}`)}<div class="vlak vraag"><h2>${esc(s.vraag)}</h2></div><div style="display:flex;gap:16px;align-items:center"><div class="tijd" style="flex:1"><i id="balk"></i>${boot}</div><span class="d" style="font-size:34px;width:2em;text-align:right" id="sec"></span></div>
       <div class="opties">${s.opties.map((o,i)=>`<div class="biljet k${i}"><span class="ros">${roset}<b>${teken(s.soort,i)}</b></span><span>${esc(o)}</span></div>`).join('')}</div></main>`;
     else if(s.fase==='antwoord')app.innerHTML=`<main class="bord">${kop(s,knop('Naar de stand'))}<div class="vlak vraag"><h2>${esc(s.vraag)}</h2></div><div class="vlak uitleg">${esc(s.uitleg)}</div>
       <div class="opties">${s.opties.map((o,i)=>`<div class="biljet k${i} ${i===s.juist?'':'dof'}"><span class="ros">${roset}<b>${teken(s.soort,i)}</b></span><span>${esc(o)}</span><span class="n">${s.verdeling[i]}×</span></div>`).join('')}</div></main>`;
@@ -206,7 +259,7 @@ function bord(h){
       st.innerHTML=top.map((p,i)=>`<div class="rij" style="top:${oud.indexOf(p)*100/n}%;height:${100/n}%"><span class="d">${s.spelers.findIndex(x=>x.score===p.score)+1}</span><span class="nm">${esc(p.naam)}</span><span class="bk"><i style="width:${(p.score-p.punten)*100/max}%"></i></span><span class="sc">${nl(p.score)}</span><span class="pl">${p.punten?'+'+nl(p.punten):''}</span></div>`).join('')||'<p>Er doet niemand meer mee.</p>';
       setTimeout(()=>{[...st.querySelectorAll('.rij')].forEach((r,i)=>{r.style.top=i*100/n+'%';r.querySelector('i').style.width=top[i].score*100/max+'%'})},700)}
     else{const t=s.spelers,tr=(i,hg)=>t[i]?`<div class="trap"><p class="nm">${esc(t[i].naam)}</p><p>${nl(t[i].score)} punten</p><div class="stapel d" style="height:${hg}vh"><span>${t.findIndex(x=>x.score===t[i].score)+1}</span></div></div>`:'<div></div>';
-      app.innerHTML=`<main class="bord" style="padding-bottom:0"><div class="kop"><h1 style="font-size:clamp(30px,4vw,66px)">De rijkste spelers</h1><div class="r"><button class="tekst" id="st0">Andere quiz kiezen</button><button class="knop" id="nw">Opnieuw spelen</button></div></div><div class="podium">${tr(1,34)}${tr(0,48)}${tr(2,22)}</div></main>`;
+      app.innerHTML=`<main class="bord" style="padding-bottom:0"><div class="kop"><h1 style="font-size:clamp(30px,4vw,66px)">${isHaven()?'De beste handelaren':'De rijkste spelers'}</h1><div class="r"><button class="tekst" id="st0">Andere quiz kiezen</button><button class="knop" id="nw">Opnieuw spelen</button></div></div><div class="podium">${tr(1,34)}${tr(0,48)}${tr(2,22)}</div></main>`;
       document.getElementById('st0').onclick=()=>{bew.set('km_bord',null);start()};document.getElementById('nw').onclick=async()=>{try{const r=await rpc('km_maak',{p_quiz:h.quiz||'levensloop'});bew.set('km_bord',r);bord(r)}catch(e){}}}
     const v=document.getElementById('v');if(v)v.onclick=verder;bij(s);
   }
